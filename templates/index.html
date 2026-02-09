@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Feedback System - Advanced ML Evaluation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        /* Advanced Gradients */
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .gradient-danger { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); }
+        .gradient-warning { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .gradient-info { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        
+        /* Shadows and Effects */
+        .card-shadow { box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); }
+        .card-glow { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+        .text-glow { text-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
+        
+        /* Animations */
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+        }
+        
+        @keyframes bounce-in {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            50% { opacity: 1; }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Animation Classes */
+        .animate-slide-in-down { animation: slideInDown 0.6s ease-out; }
+        .animate-slide-in-up { animation: slideInUp 0.6s ease-out; }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+        .animate-scale-in { animation: scaleIn 0.5s ease-out; }
+        .animate-pulse-glow { animation: pulse-glow 2s infinite; }
+        .animate-bounce-in { animation: bounce-in 0.6s ease-out; }
+        .animate-gradient { animation: gradient-shift 3s ease infinite; background-size: 200% 200%; }
+        
+        /* Hover Effects */
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); }
+        
+        .btn-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .btn-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+        .btn-hover:active { transform: translateY(0); }
+        
+        /* Tab Styling */
+        .tab-active { border-bottom: 3px solid #667eea; color: #667eea; }
+        
+        /* Metric Cards */
+        .metric-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .metric-card:hover { transform: translateY(-8px) scale(1.02); }
+        
+        /* Feedback Box Animations */
+        .feedback-item {
+            animation: slideInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        .feedback-item:nth-child(1) { animation-delay: 0.1s; }
+        .feedback-item:nth-child(2) { animation-delay: 0.2s; }
+        .feedback-item:nth-child(3) { animation-delay: 0.3s; }
+        .feedback-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Score Badge Animation */
+        .score-badge {
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        /* Loader Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-spin { animation: spin 1s linear infinite; }
+        
+        /* Result Cards */
+        .result-card {
+            animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        /* Reason List Animation */
+        .reason-item {
+            animation: slideInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        .reason-item:nth-child(1) { animation-delay: 0.1s; }
+        .reason-item:nth-child(2) { animation-delay: 0.2s; }
+        .reason-item:nth-child(3) { animation-delay: 0.3s; }
+        .reason-item:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Input Focus Effect */
+        input:focus, textarea:focus, select:focus {
+            transition: all 0.3s ease;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); }
+        .btn-primary:active { transform: translateY(0); }
+        
+        /* Badge Styles */
+        .badge-accept { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; }
+        .badge-reject { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); color: white; }
+        .badge-review { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+
+        /* Quick Start card */
+        .quick-card { background: linear-gradient(135deg, #ffffff 0%, #f3f6ff 100%); border: 1px solid rgba(102,126,234,0.08); }
+        .btn-primary { background: linear-gradient(90deg,#6d28d9,#8b5cf6); box-shadow: 0 8px 30px rgba(99,102,241,0.12); }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.01); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50 animate-slide-in-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="text-3xl">🤖</div>
+                    <h1 class="text-2xl font-bold text-glow">AI Interview Evaluator</h1>
+                </div>
+                <div class="flex space-x-2 sm:space-x-4">
+                    <button onclick="switchTab('evaluate')" id="tab-evaluate" class="px-3 sm:px-4 py-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition tab-active text-sm sm:text-base">Evaluate</button>
+                    <button onclick="switchTab('questions')" id="tab-questions" class="px-3 sm:px-4 py-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition text-sm sm:text-base">Questions</button>
+                    <button onclick="switchTab('upload')" id="tab-upload" class="px-3 sm:px-4 py-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition text-sm sm:text-base">Upload</button>
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="px-3 sm:px-4 py-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition text-sm sm:text-base">Dashboard</button>
+                    <button onclick="exportResults()" class="px-3 sm:px-4 py-2 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition text-sm sm:text-base">📥 Export</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Single Evaluation Tab -->
+        <div id="section-evaluate" class="tab-section">
+            <!-- Quick Start (Simple UI for non-ML users) -->
+            <div class="bg-white rounded-xl card-shadow p-6 mb-6 animate-slide-in-up">
+                <h2 class="text-2xl font-bold text-gray-800 mb-3">🚀 Quick Start</h2>
+                <p class="text-gray-700 mb-4">For non-technical users: enter Candidate details, paste the Question and Response, then click <strong>Evaluate</strong>. Leave advanced settings as defaults. Use <em>Advanced options</em> only if you're familiar with ML parameters.</p>
+                <div class="flex items-center gap-3">
+                    <button id="evaluateBtn" class="btn-primary px-8 py-3 rounded-lg font-semibold btn-hover">Evaluate</button>
+                    <button id="toggleAdvancedBtn" onclick="toggleAdvanced()" class="px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm">Show Advanced options</button>
+                </div>
+            </div>
+
+            <!-- Advanced Parameter Controls (hidden by default) -->
+            <div id="advancedOptions" class="hidden bg-white rounded-xl card-shadow p-6 mb-8 animate-slide-in-up">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">🎯 Advanced ML Parameters</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Acceptance Threshold (%)</label>
+                        <input type="range" id="acceptThreshold" min="50" max="100" value="75" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-purple-600">
+                        <div class="flex justify-between text-xs text-gray-600 mt-1">
+                            <span>50%</span>
+                            <span id="acceptValue" class="font-bold text-purple-600">75%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Rejection Threshold (%)</label>
+                        <input type="range" id="rejectThreshold" min="0" max="50" value="40" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-600">
+                        <div class="flex justify-between text-xs text-gray-600 mt-1">
+                            <span>0%</span>
+                            <span id="rejectValue" class="font-bold text-red-600">40%</span>
+                            <span>50%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Confidence Weight</label>
+                        <input type="range" id="confidenceWeight" min="1" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        <div class="flex justify-between text-xs text-gray-600 mt-1">
+                            <span>Low</span>
+                            <span id="confidenceValue" class="font-bold text-blue-600">Medium</span>
+                            <span>High</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Candidate Information -->
+            <div class="bg-white rounded-xl card-shadow p-6 mb-8 animate-slide-in-up" style="animation-delay: 0.1s;">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">👤 Candidate Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" id="candidateName" placeholder="Candidate Name" class="px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition focus:ring-2 focus:ring-purple-200">
+                    <input type="email" id="candidateEmail" placeholder="Email Address" class="px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition focus:ring-2 focus:ring-purple-200">
+                    <input type="text" id="candidatePosition" placeholder="Position Applied" class="px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition focus:ring-2 focus:ring-purple-200">
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl card-shadow p-6 card-hover animate-slide-in-up" style="animation-delay: 0.2s;">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">❓ Interview Question</h3>
+                    <div class="mb-3">
+                        <label class="text-sm text-gray-600 mb-2 block">Select from predefined questions:</label>
+                        <select id="questionSelect" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition" onchange="selectQuestion()">
+                            <option value="">-- Or paste your own question --</option>
+                        </select>
+                    </div>
+                    <textarea id="questionInput" rows="6" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition focus:ring-2 focus:ring-purple-200" placeholder="Enter your interview question..."></textarea>
+                </div>
+                <div class="bg-white rounded-xl card-shadow p-6 card-hover animate-slide-in-up" style="animation-delay: 0.3s;">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">💬 Candidate Response</h3>
+                    <textarea id="responseInput" rows="8" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition focus:ring-2 focus:ring-purple-200" placeholder="Enter candidate's response..."></textarea>
+                </div>
+            </div>
+
+            <!-- Evaluate Button -->
+            <div class="text-center mb-8">
+                <button id="evaluateBtn" class="btn-primary px-10 py-4 rounded-xl font-bold text-lg shadow-lg btn-hover">
+                    🚀 Evaluate with Advanced AI
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden">
+                <!-- Overall Decision -->
+                <div id="decisionCard" class="rounded-xl p-8 mb-8 text-center card-shadow result-card">
+                    <h2 class="text-4xl font-bold mb-2" id="decisionText"></h2>
+                    <p class="text-xl opacity-90" id="confidenceText"></p>
+                </div>
+
+                <!-- Accept/Reject Reasons -->
+                <div id="reasonsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div id="acceptReasonsBox" class="hidden bg-white rounded-xl card-shadow p-6 result-card">
+                        <h3 class="text-xl font-bold text-green-700 mb-4">✅ Reasons for Acceptance</h3>
+                        <div id="acceptReasonsList" class="space-y-3"></div>
+                    </div>
+                    <div id="rejectReasonsBox" class="hidden bg-white rounded-xl card-shadow p-6 result-card">
+                        <h3 class="text-xl font-bold text-red-700 mb-4">❌ Reasons for Rejection</h3>
+                        <div id="rejectReasonsList" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- AI Explanation Box -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 mb-8 card-shadow result-card border-l-4 border-orange-400">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">🧠 AI Analysis Summary</h3>
+                    <p id="explanationText" class="text-gray-800 leading-relaxed"></p>
+                </div>
+
+                <!-- Detailed Metrics -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="metric-card rounded-xl card-shadow p-6 text-center card-hover result-card">
+                        <div class="text-5xl font-bold text-purple-600 mb-2 score-badge" id="semanticScore">--</div>
+                        <div class="text-sm text-gray-600 font-medium">Semantic Similarity</div>
+                        <div class="text-xs text-gray-500 mt-1">Question Understanding</div>
+                    </div>
+                    <div class="metric-card rounded-xl card-shadow p-6 text-center card-hover result-card">
+                        <div class="text-5xl font-bold text-blue-600 mb-2 score-badge" id="relevanceScore">--</div>
+                        <div class="text-sm text-gray-600 font-medium">Relevance Score</div>
+                        <div class="text-xs text-gray-500 mt-1">Topic Alignment</div>
+                    </div>
+                    <div class="metric-card rounded-xl card-shadow p-6 text-center card-hover result-card">
+                        <div class="text-5xl font-bold text-green-600 mb-2 score-badge" id="completenessScore">--</div>
+                        <div class="text-sm text-gray-600 font-medium">Completeness</div>
+                        <div class="text-xs text-gray-500 mt-1">Detail & Depth</div>
+                    </div>
+                    <div class="metric-card rounded-xl card-shadow p-6 text-center card-hover result-card">
+                        <div class="text-5xl font-bold text-orange-600 mb-2 score-badge" id="clarityScore">--</div>
+                        <div class="text-sm text-gray-600 font-medium">Clarity</div>
+                        <div class="text-xs text-gray-500 mt-1">Communication Quality</div>
+                    </div>
+                </div>
+
+                <!-- Feedback Analysis -->
+                <div class="bg-white rounded-xl card-shadow p-6 result-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">📊 Detailed Feedback Analysis</h3>
+                    <div id="feedbackContent" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Questions Management Tab -->
+        <div id="section-questions" class="tab-section hidden">
+            <div class="bg-white rounded-xl card-shadow p-8 animate-slide-in-up">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">❓ Manage Interview Questions</h2>
+                
+                <!-- Add New Question Form -->
+                <div class="mb-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border-l-4 border-blue-500">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">➕ Add New Question</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="text" id="questionTitle" placeholder="Question Title" class="px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition">
+                        <select id="questionCategory" class="px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition">
+                            <option value="">Select Category</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Behavioral">Behavioral</option>
+                            <option value="Problem Solving">Problem Solving</option>
+                            <option value="Communication">Communication</option>
+                            <option value="Leadership">Leadership</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <select id="questionDifficulty" class="px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition">
+                            <option value="EASY">Easy</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HARD">Hard</option>
+                        </select>
+                    </div>
+                    <textarea id="questionText" rows="4" placeholder="Enter the complete question..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none transition mb-4"></textarea>
+                    <button onclick="addQuestion()" class="btn-primary px-6 py-3 rounded-lg btn-hover">➕ Add Question</button>
+                </div>
+
+                <!-- Questions List -->
+                <h3 class="text-lg font-bold text-gray-800 mb-4">📚 Available Questions</h3>
+                <div id="questionsList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+        </div>
+
+        <!-- Bulk Upload Tab -->
+        <div id="section-upload" class="tab-section hidden">
+            <div class="bg-white rounded-xl card-shadow p-8 animate-slide-in-up">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">📤 Bulk Upload Excel File</h2>
+
+                <div class="mb-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
+                    <h4 class="font-bold text-blue-800 mb-2">📋 Excel Format Requirements:</h4>
+                    <p class="text-sm text-blue-700">Your Excel file must contain the following columns:</p>
+                    <ul class="list-disc list-inside text-sm text-blue-700 mt-2 space-y-1">
+                        <li><strong>name</strong> - Candidate's full name</li>
+                        <li><strong>email</strong> - Candidate's email address</li>
+                        <li><strong>position</strong> - Position applied for</li>
+                        <li><strong>question</strong> - Interview question asked</li>
+                        <li><strong>response</strong> - Candidate's response</li>
+                    </ul>
+                </div>
+
+                <div class="border-4 border-dashed border-gray-300 rounded-xl p-12 text-center mb-6 hover:border-purple-500 transition">
+                    <input type="file" id="excelFile" accept=".xlsx,.xls" class="hidden" onchange="handleFileSelect(event)">
+                    <label for="excelFile" class="cursor-pointer">
+                        <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <p class="text-xl font-semibold text-gray-700 mb-2">Drop Excel file here or click to browse</p>
+                        <p class="text-sm text-gray-500">Supports .xlsx and .xls files (Max 16MB)</p>
+                    </label>
+                </div>
+
+                <div id="fileInfo" class="hidden mb-6 p-4 bg-green-50 border border-green-200 rounded-lg animate-bounce-in">
+                    <p class="text-green-800 font-semibold" id="fileName"></p>
+                    <p class="text-sm text-green-600" id="fileSize"></p>
+                </div>
+
+                <div class="text-center">
+                    <button id="uploadBtn" class="btn-primary px-10 py-4 rounded-xl font-bold text-lg shadow-lg btn-hover" onclick="uploadExcel()">
+                        📊 Process Excel File
+                    </button>
+                </div>
+
+                <!-- Upload Results -->
+                <div id="uploadResults" class="hidden mt-8">
+                    <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-xl p-6 mb-6 result-card">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">✅ Upload Complete!</h3>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-3xl font-bold text-blue-600" id="totalProcessed">0</div>
+                                <div class="text-sm text-gray-600">Total Processed</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-green-600" id="totalAccepted">0</div>
+                                <div class="text-sm text-gray-600">Accepted</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-red-600" id="totalRejected">0</div>
+                                <div class="text-sm text-gray-600">Rejected</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full bg-white rounded-lg overflow-hidden">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Row</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Candidate</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Decision</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Confidence</th>
+                                </tr>
+                            </thead>
+                            <tbody id="uploadResultsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="section-dashboard" class="tab-section hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 animate-slide-in-down">📊 Analytics Dashboard</h2>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl card-shadow p-6 card-hover animate-bounce-in" style="animation-delay: 0s;">
+                    <div class="text-3xl font-bold text-purple-600" id="statTotalCandidates">0</div>
+                    <div class="text-sm text-gray-600 font-medium mt-1">Total Candidates</div>
+                </div>
+                <div class="bg-white rounded-xl card-shadow p-6 card-hover animate-bounce-in" style="animation-delay: 0.1s;">
+                    <div class="text-3xl font-bold text-green-600" id="statAccepted">0</div>
+                    <div class="text-sm text-gray-600 font-medium mt-1">Accepted</div>
+                </div>
+                <div class="bg-white rounded-xl card-shadow p-6 card-hover animate-bounce-in" style="animation-delay: 0.2s;">
+                    <div class="text-3xl font-bold text-red-600" id="statRejected">0</div>
+                    <div class="text-sm text-gray-600 font-medium mt-1">Rejected</div>
+                </div>
+                <div class="bg-white rounded-xl card-shadow p-6 card-hover animate-bounce-in" style="animation-delay: 0.3s;">
+                    <div class="text-3xl font-bold text-blue-600" id="statAcceptanceRate">0%</div>
+                    <div class="text-sm text-gray-600 font-medium mt-1">Acceptance Rate</div>
+                </div>
+            </div>
+
+            <!-- Recent Evaluations -->
+            <div class="bg-white rounded-xl card-shadow p-6 animate-slide-in-up">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">📝 Recent Evaluations</h3>
+                <div id="recentEvaluations" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 text-center">
+            <svg class="w-12 h-12 text-purple-600 mx-auto mb-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <p class="text-gray-700 font-semibold">Evaluating with Advanced AI...</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedFile = null;
+        let allQuestions = [];
+
+        // Toggle Advanced options visibility
+        function toggleAdvanced() {
+            const adv = document.getElementById('advancedOptions');
+            const btn = document.getElementById('toggleAdvancedBtn');
+            if (!adv) return;
+            if (adv.classList.contains('hidden')) {
+                adv.classList.remove('hidden');
+                btn.textContent = 'Hide Advanced options';
+            } else {
+                adv.classList.add('hidden');
+                btn.textContent = 'Show Advanced options';
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadQuestions();
+            setupEventListeners();
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            const acceptSlider = document.getElementById('acceptThreshold');
+            const rejectSlider = document.getElementById('rejectThreshold');
+            const confidenceSlider = document.getElementById('confidenceWeight');
+
+            acceptSlider.addEventListener('input', (e) => {
+                document.getElementById('acceptValue').textContent = e.target.value + '%';
+            });
+
+            rejectSlider.addEventListener('input', (e) => {
+                document.getElementById('rejectValue').textContent = e.target.value + '%';
+            });
+
+            confidenceSlider.addEventListener('input', (e) => {
+                const values = ['Very Low', 'Low', 'Low-Med', 'Medium', 'Med-High', 'High', 'High+', 'Very High', 'Ultra', 'Maximum'];
+                document.getElementById('confidenceValue').textContent = values[e.target.value - 1];
+            });
+        }
+
+        // Load questions from API
+        async function loadQuestions() {
+            try {
+                const response = await fetch('/api/questions');
+                allQuestions = await response.json();
+                populateQuestionSelect();
+                displayQuestionsList();
+            } catch (error) {
+                console.error('Error loading questions:', error);
+            }
+        }
+
+        // Populate question select dropdown
+        function populateQuestionSelect() {
+            const select = document.getElementById('questionSelect');
+            const options = '<option value="">-- Or paste your own question --</option>';
+            let html = options;
+            allQuestions.forEach(q => {
+                html += `<option value="${q.id}">${q.title}</option>`;
+            });
+            select.innerHTML = html;
+        }
+
+        // Display questions in management tab
+        function displayQuestionsList() {
+            const container = document.getElementById('questionsList');
+            container.innerHTML = '';
+            allQuestions.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 card-shadow card-hover feedback-item';
+                card.innerHTML = `
+                    <h4 class="font-bold text-gray-800 mb-2">${q.title}</h4>
+                    <p class="text-sm text-gray-700 mb-3">${q.text}</p>
+                    <div class="flex justify-between items-center">
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-blue-200 text-blue-800 px-2 py-1 rounded">${q.category || 'General'}</span>
+                            <span class="text-xs bg-yellow-200 text-yellow-800 px-2 py-1 rounded">${q.difficulty}</span>
+                        </div>
+                        <button onclick="selectQuestionById(${q.id})" class="text-sm text-blue-600 hover:text-blue-800 font-bold">Use →</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Select question from list
+        function selectQuestion() {
+            const select = document.getElementById('questionSelect');
+            const id = select.value;
+            if (id) {
+                const q = allQuestions.find(x => x.id == id);
+                if (q) {
+                    document.getElementById('questionInput').value = q.text;
+                    document.getElementById('questionInput').focus();
+                }
+            }
+        }
+
+        function selectQuestionById(id) {
+            const q = allQuestions.find(x => x.id == id);
+            if (q) {
+                switchTab('evaluate');
+                document.getElementById('questionInput').value = q.text;
+                document.getElementById('responseInput').focus();
+            }
+        }
+
+        // Add new question
+        async function addQuestion() {
+            const title = document.getElementById('questionTitle').value;
+            const text = document.getElementById('questionText').value;
+            const category = document.getElementById('questionCategory').value;
+            const difficulty = document.getElementById('questionDifficulty').value;
+
+            if (!title || !text) {
+                alert('Please fill in title and question text');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/questions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, text, category, difficulty })
+                });
+
+                if (response.ok) {
+                    document.getElementById('questionTitle').value = '';
+                    document.getElementById('questionText').value = '';
+                    document.getElementById('questionCategory').value = '';
+                    loadQuestions();
+                    alert('Question added successfully!');
+                }
+            } catch (error) {
+                console.error('Error adding question:', error);
+                alert('Error adding question');
+            }
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.remove('tab-active'));
+
+            document.getElementById('section-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).classList.add('tab-active');
+
+            if (tab === 'dashboard') {
+                loadDashboard();
+            }
+        }
+
+        // File selection
+        function handleFileSelect(event) {
+            selectedFile = event.target.files[0];
+            if (selectedFile) {
+                document.getElementById('fileInfo').classList.remove('hidden');
+                document.getElementById('fileName').textContent = '📄 ' + selectedFile.name;
+                document.getElementById('fileSize').textContent = 'Size: ' + (selectedFile.size / 1024).toFixed(2) + ' KB';
+            }
+        }
+
+        // Single evaluation
+        document.getElementById('evaluateBtn').addEventListener('click', async () => {
+            const question = document.getElementById('questionInput').value;
+            const response = document.getElementById('responseInput').value;
+            const name = document.getElementById('candidateName').value;
+            const email = document.getElementById('candidateEmail').value;
+            const position = document.getElementById('candidatePosition').value;
+
+            if (!question || !response) {
+                alert('Please enter both question and response');
+                return;
+            }
+
+            showLoadingSpinner(true);
+
+            const params = {
+                question: question,
+                response: response,
+                candidate_name: name || 'Anonymous',
+                candidate_email: email,
+                position: position,
+                accept_threshold: document.getElementById('acceptThreshold').value,
+                reject_threshold: document.getElementById('rejectThreshold').value,
+                confidence_weight: document.getElementById('confidenceWeight').value
+            };
+
+            try {
+                const result = await fetch('/api/evaluate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(params)
+                });
+
+                const data = await result.json();
+                displayResults(data);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error evaluating response. Please try again.');
+            } finally {
+                showLoadingSpinner(false);
+            }
+        });
+
+        function displayResults(data) {
+            const resultsSection = document.getElementById('resultsSection');
+            resultsSection.classList.remove('hidden');
+
+            const decisionCard = document.getElementById('decisionCard');
+            const decisionText = document.getElementById('decisionText');
+            const confidenceText = document.getElementById('confidenceText');
+            const explanationText = document.getElementById('explanationText');
+
+            if (data.decision === 'ACCEPT') {
+                decisionCard.className = 'rounded-xl p-8 mb-8 text-center card-shadow gradient-success text-white result-card';
+                decisionText.textContent = '✅ ACCEPTED';
+            } else if (data.decision === 'REJECT') {
+                decisionCard.className = 'rounded-xl p-8 mb-8 text-center card-shadow gradient-danger text-white result-card';
+                decisionText.textContent = '❌ REJECTED';
+            } else {
+                decisionCard.className = 'rounded-xl p-8 mb-8 text-center card-shadow gradient-warning text-white result-card';
+                decisionText.textContent = '⚠️ UNDER REVIEW';
+            }
+
+            confidenceText.textContent = `Confidence Score: ${data.confidence}%`;
+            explanationText.textContent = data.explanation;
+
+            document.getElementById('semanticScore').textContent = data.metrics.semantic_similarity + '%';
+            document.getElementById('relevanceScore').textContent = data.metrics.relevance + '%';
+            document.getElementById('completenessScore').textContent = data.metrics.completeness + '%';
+            document.getElementById('clarityScore').textContent = data.metrics.clarity + '%';
+
+            // Display Accept/Reject Reasons
+            const acceptBox = document.getElementById('acceptReasonsBox');
+            const rejectBox = document.getElementById('rejectReasonsBox');
+            
+            if (data.accept_reasons && data.accept_reasons.length > 0) {
+                acceptBox.classList.remove('hidden');
+                const list = document.getElementById('acceptReasonsList');
+                list.innerHTML = '';
+                data.accept_reasons.forEach((reason, idx) => {
+                    const item = document.createElement('div');
+                    item.className = 'reason-item flex items-start space-x-3 p-3 bg-green-50 rounded-lg';
+                    item.innerHTML = `
+                        <span class="text-xl">✅</span>
+                        <span class="text-gray-700">${reason}</span>
+                    `;
+                    list.appendChild(item);
+                });
+            } else {
+                acceptBox.classList.add('hidden');
+            }
+
+            if (data.reject_reasons && data.reject_reasons.length > 0) {
+                rejectBox.classList.remove('hidden');
+                const list = document.getElementById('rejectReasonsList');
+                list.innerHTML = '';
+                data.reject_reasons.forEach((reason, idx) => {
+                    const item = document.createElement('div');
+                    item.className = 'reason-item flex items-start space-x-3 p-3 bg-red-50 rounded-lg';
+                    item.innerHTML = `
+                        <span class="text-xl">❌</span>
+                        <span class="text-gray-700">${reason}</span>
+                    `;
+                    list.appendChild(item);
+                });
+            } else {
+                rejectBox.classList.add('hidden');
+            }
+
+            // Feedback items
+            const feedbackContent = document.getElementById('feedbackContent');
+            feedbackContent.innerHTML = '';
+            data.feedback.forEach(item => {
+                const feedbackItem = document.createElement('div');
+                feedbackItem.className = 'feedback-item flex items-start space-x-3 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition';
+                feedbackItem.innerHTML = `
+                    <span class="text-3xl">${item.icon}</span>
+                    <div class="flex-1">
+                        <div class="font-semibold text-gray-800 text-lg">${item.title}</div>
+                        <div class="text-sm text-gray-600 mt-1">${item.description}</div>
+                    </div>
+                `;
+                feedbackContent.appendChild(feedbackItem);
+            });
+
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Excel upload
+        async function uploadExcel() {
+            if (!selectedFile) {
+                alert('Please select an Excel file first');
+                return;
+            }
+
+            showLoadingSpinner(true);
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('accept_threshold', document.getElementById('acceptThreshold').value);
+            formData.append('reject_threshold', document.getElementById('rejectThreshold').value);
+            formData.append('confidence_weight', document.getElementById('confidenceWeight').value);
+
+            try {
+                const response = await fetch('/api/upload-excel', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    return;
+                }
+
+                displayUploadResults(data);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error uploading file. Please try again.');
+            } finally {
+                showLoadingSpinner(false);
+            }
+        }
+
+        function displayUploadResults(data) {
+            document.getElementById('uploadResults').classList.remove('hidden');
+            document.getElementById('totalProcessed').textContent = data.total_processed;
+
+            const accepted = data.results.filter(r => r.decision === 'ACCEPT').length;
+            const rejected = data.results.filter(r => r.decision === 'REJECT').length;
+
+            document.getElementById('totalAccepted').textContent = accepted;
+            document.getElementById('totalRejected').textContent = rejected;
+
+            const tableBody = document.getElementById('uploadResultsTable');
+            tableBody.innerHTML = '';
+
+            data.results.forEach(result => {
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+
+                let decisionClass = '';
+                let decisionIcon = '';
+                if (result.decision === 'ACCEPT') {
+                    decisionClass = 'text-green-600 font-bold';
+                    decisionIcon = '✅';
+                } else if (result.decision === 'REJECT') {
+                    decisionClass = 'text-red-600 font-bold';
+                    decisionIcon = '❌';
+                } else {
+                    decisionClass = 'text-yellow-600 font-bold';
+                    decisionIcon = '⚠️';
+                }
+
+                row.innerHTML = `
+                    <td class="px-4 py-3 text-sm">${result.row}</td>
+                    <td class="px-4 py-3 text-sm font-medium">${result.candidate}</td>
+                    <td class="px-4 py-3 text-sm ${decisionClass}">${decisionIcon} ${result.decision}</td>
+                    <td class="px-4 py-3 text-sm">${result.confidence}%</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Dashboard
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/statistics');
+                const stats = await response.json();
+
+                document.getElementById('statTotalCandidates').textContent = stats.total_candidates;
+                document.getElementById('statAccepted').textContent = stats.accepted;
+                document.getElementById('statRejected').textContent = stats.rejected;
+                document.getElementById('statAcceptanceRate').textContent = stats.acceptance_rate + '%';
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Export results
+        async function exportResults() {
+            try {
+                window.location.href = '/api/export-results';
+            } catch (error) {
+                console.error('Error exporting:', error);
+                alert('Error exporting results');
+            }
+        }
+
+        // Show/Hide loading spinner
+        function showLoadingSpinner(show) {
+            const spinner = document.getElementById('loadingSpinner');
+            if (show) {
+                spinner.classList.remove('hidden');
+            } else {
+                spinner.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
